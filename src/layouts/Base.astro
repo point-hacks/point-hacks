@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
 const { title, description } = Astro.props;
+import { getCollection } from 'astro:content';
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categories = [...new Set(allPosts.map((p) => p.data.category))];
 const pageTitle = title ? `${title} | Point Hacks` : 'Point Hacks | ポイ活の裏技と実録';
 const desc = description ?? 'クレジットカード・証券口座・アンケート・懸賞。40代在宅勤務が毎日回しているポイ活の実録と裏技。';
 ---
@@ -27,16 +31,48 @@ const desc = description ?? 'クレジットカード・証券口座・アンケ
   <body>
     <header class="site">
       <div class="wrap">
-        <a class="logo" href="/">Point <span>Hacks</span></a>
+        <div class="site-title">
+          <a class="logo" href="/">Point Hacks</a>
+          <p class="tagline">ポイ活の裏技と、毎日の実録</p>
+        </div>
         <nav>
           <a href="/blog/">記事一覧</a>
           <a href="/about/">このサイトについて</a>
         </nav>
       </div>
+      <div class="cat-nav">
+        <div class="wrap">
+          {categories.map((c) => <a href="/blog/">{c}</a>)}
+        </div>
+      </div>
     </header>
-    <main class="wrap">
-      <slot />
-    </main>
+    <div class="wrap layout">
+      <main>
+        <slot />
+      </main>
+      <aside class="sidebar">
+        <section class="widget">
+          <h3>プロフィール</h3>
+          <p>40代・在宅勤務の会社員。クレジットカード、証券口座、アンケート、懸賞を毎日回しながら、数字は盛らずに実録を書いています。</p>
+        </section>
+        <section class="widget">
+          <h3>カテゴリ</h3>
+          <ul>
+            {categories.map((c) => (
+              <li><a href="/blog/">{c}</a>（{allPosts.filter((p) => p.data.category === c).length}）</li>
+            ))}
+          </ul>
+        </section>
+        <section class="widget">
+          <h3>新着記事</h3>
+          <ul>
+            {allPosts.slice(0, 5).map((p) => (
+              <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+    </div>
     <footer class="site">
       <div class="wrap">
         <p>Point Hacks — ポイ活の実録と裏技。当サイトはアフィリエイト広告を利用しています。</p>

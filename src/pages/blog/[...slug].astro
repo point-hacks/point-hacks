@@ -6,13 +6,21 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
 ---
 <Base title={post.data.title} description={post.data.description}>
   <article class="post">
+    <p class="breadcrumb"><a href="/">ホーム</a> ＞ <a href="/blog/">{post.data.category}</a></p>
     <span class="pr">PR</span>
     <h1>{post.data.title}</h1>
-    <p class="meta">{post.data.category} ・ {post.data.pubDate.toLocaleDateString('ja-JP')}</p>
+    <p class="meta"><span class="cat">{post.data.category}</span> {post.data.pubDate.toLocaleDateString('ja-JP')}</p>
+    {toc.length > 0 && (
+      <nav class="toc">
+        <p class="toc-title">目次</p>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
     <Content />
   </article>
 </Base>
