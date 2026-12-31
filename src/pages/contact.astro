@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="お問い合わせ">
+  <article class="post">
+    <h1>お問い合わせ</h1>
+    <p>記事の内容や掲載に関するお問い合わせは、下記フォームからどうぞ。返信が必要な場合はメールアドレスをご記入ください。</p>
+    <form class="contact" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="8f4441fb-beae-4f9e-99af-b3ae28f81dc6" />
+      <input type="hidden" name="subject" value="Point Hacks お問い合わせ" />
+      <input type="hidden" name="redirect" value="https://point-hacks.com/contact/thanks/" />
+      <label>お名前<input type="text" name="name" required /></label>
+      <label>メールアドレス<input type="email" name="email" required /></label>
+      <label>お問い合わせ内容<textarea name="message" rows="6" required></textarea></label>
+      <button type="submit">送信する</button>
+    </form>
+  </article>
+</Base>
