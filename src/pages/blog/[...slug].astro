@@ -9,7 +9,17 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 ---
-<Base title={post.data.title} description={post.data.description}>
+<Base title={post.data.title} description={post.data.description} image={post.data.thumbnail} jsonLd={{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  inLanguage: 'ja',
+  author: { '@type': 'Person', name: 'ふくろう先生', url: 'https://point-hacks.com/operator/' },
+  publisher: { '@type': 'Organization', name: 'Point Hacks', url: 'https://point-hacks.com' },
+  mainEntityOfPage: `https://point-hacks.com/blog/${post.id}/`,
+}}>
   <article class="post">
     <p class="breadcrumb"><a href="/">ホーム</a> ＞ <a href="/blog/">{post.data.category}</a></p>
     <span class="pr">PR</span>
