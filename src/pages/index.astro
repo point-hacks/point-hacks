@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+import { getPosts } from '../lib/posts';
+const posts = await getPosts();
 ---
 <Base>
   <section class="hero">
@@ -11,12 +10,12 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   </section>
   <section class="cards">
     {posts.map((post) => (
-      <a class="card" href={`/blog/${post.id}/`}>
-        {post.data.thumbnail ? <img class="thumb-img" src={post.data.thumbnail} alt="" loading="lazy" /> : <div class="thumb"><span>{post.data.category}</span></div>}
+      <a class="card" href={`/blog/${post.slug}/`}>
+        {post.thumbnail ? <img class="thumb-img" src={post.thumbnail} alt="" loading="lazy" /> : <div class="thumb"><span>{post.category}</span></div>}
         <div class="card-body">
-          <div class="meta"><span class="cat">{post.data.category}</span> {post.data.pubDate.toLocaleDateString('ja-JP')}</div>
-          <h2>{post.data.title}</h2>
-          <p>{post.data.description}</p>
+          <div class="meta"><span class="cat">{post.category}</span> {post.pubDate.toLocaleDateString('ja-JP')}</div>
+          <h2>{post.title}</h2>
+          <p>{post.description}</p>
         </div>
       </a>
     ))}

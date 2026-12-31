@@ -1,10 +1,9 @@
 ---
 import '../styles/global.css';
 const { title, description, image, jsonLd } = Astro.props;
-import { getCollection } from 'astro:content';
-const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const categories = [...new Set(allPosts.map((p) => p.data.category))];
+import { getPosts } from '../lib/posts';
+const allPosts = await getPosts();
+const categories = [...new Set(allPosts.map((p) => p.category))];
 const pageTitle = title ? `${title} | Point Hacks` : 'Point Hacks | ポイ活の裏技と実録';
 const desc = description ?? 'クレジットカード・証券口座・アンケート・懸賞。40代在宅勤務が毎日回しているポイ活の実録と裏技。';
 ---
@@ -74,7 +73,7 @@ const desc = description ?? 'クレジットカード・証券口座・アンケ
           <h3>カテゴリ</h3>
           <ul>
             {categories.map((c) => (
-              <li><a href="/blog/">{c}</a>（{allPosts.filter((p) => p.data.category === c).length}）</li>
+              <li><a href="/blog/">{c}</a>（{allPosts.filter((p) => p.category === c).length}）</li>
             ))}
           </ul>
         </section>
@@ -82,7 +81,7 @@ const desc = description ?? 'クレジットカード・証券口座・アンケ
           <h3>新着記事</h3>
           <ul>
             {allPosts.slice(0, 5).map((p) => (
-              <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>
+              <li><a href={`/blog/${p.slug}/`}>{p.title}</a></li>
             ))}
           </ul>
         </section>

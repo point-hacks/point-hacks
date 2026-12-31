@@ -1,37 +1,42 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getPosts } from '../../lib/posts';
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2);
+let Content, toc = [];
+if (post.entry) {
+  const rendered = await render(post.entry);
+  Content = rendered.Content;
+  toc = rendered.headings.filter((h) => h.depth === 2);
+}
 ---
-<Base title={post.data.title} description={post.data.description} image={post.data.thumbnail} jsonLd={{
+<Base title={post.title} description={post.description} image={post.thumbnail} jsonLd={{
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: post.data.title,
-  description: post.data.description,
-  datePublished: post.data.pubDate.toISOString(),
+  headline: post.title,
+  description: post.description,
+  datePublished: post.pubDate.toISOString(),
   inLanguage: 'ja',
   author: { '@type': 'Person', name: 'ふくろう先生', url: 'https://point-hacks.com/operator/' },
   publisher: { '@type': 'Organization', name: 'Point Hacks', url: 'https://point-hacks.com' },
-  mainEntityOfPage: `https://point-hacks.com/blog/${post.id}/`,
+  mainEntityOfPage: `https://point-hacks.com/blog/${post.slug}/`,
 }}>
   <article class="post">
-    <p class="breadcrumb"><a href="/">ホーム</a> ＞ <a href="/blog/">{post.data.category}</a></p>
+    <p class="breadcrumb"><a href="/">ホーム</a> ＞ <a href="/blog/">{post.category}</a></p>
     <span class="pr">PR</span>
-    <h1>{post.data.title}</h1>
-    <p class="meta"><span class="cat">{post.data.category}</span> {post.data.pubDate.toLocaleDateString('ja-JP')}</p>
+    <h1>{post.title}</h1>
+    <p class="meta"><span class="cat">{post.category}</span> {post.pubDate.toLocaleDateString('ja-JP')}</p>
     {toc.length > 0 && (
       <nav class="toc">
         <p class="toc-title">目次</p>
         <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
       </nav>
     )}
-    {post.data.thumbnail && <img class="hero-img" src={post.data.thumbnail} alt="" />}
-    <Content />
+    {post.thumbnail && <img class="hero-img" src={post.thumbnail} alt="" />}
+    {Content ? <Content /> : <div set:html={post.bodyHtml} />}
   </article>
 </Base>
