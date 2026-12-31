@@ -2,6 +2,7 @@
 title: "Point Hacksをはじめます。ポイ活の実録を書く理由"
 description: "クレカ・証券口座・アンケート・懸賞。毎日回しているポイ活日課と、単価の強い案件の選び方を実録で書いていきます。"
 pubDate: 2026-12-31
+thumbnail: "/images/hello-point-hacks.webp"
 category: "ポイ活日課"
 ---
 

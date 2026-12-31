@@ -21,6 +21,7 @@ const toc = headings.filter((h) => h.depth === 2);
         <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
       </nav>
     )}
+    {post.data.thumbnail && <img class="hero-img" src={post.data.thumbnail} alt="" />}
     <Content />
   </article>
 </Base>

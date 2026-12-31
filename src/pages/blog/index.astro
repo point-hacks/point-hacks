@@ -9,7 +9,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   <section class="cards">
     {posts.map((post) => (
       <a class="card" href={`/blog/${post.id}/`}>
-        <div class="thumb"><span>{post.data.category}</span></div>
+        {post.data.thumbnail ? <img class="thumb-img" src={post.data.thumbnail} alt="" loading="lazy" /> : <div class="thumb"><span>{post.data.category}</span></div>}
         <div class="card-body">
           <div class="meta"><span class="cat">{post.data.category}</span> {post.data.pubDate.toLocaleDateString('ja-JP')}</div>
           <h2>{post.data.title}</h2>

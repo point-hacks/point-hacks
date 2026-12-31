@@ -9,6 +9,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     category: z.enum(['クレジットカード', '証券口座', 'ポイ活日課', 'アンケート', '懸賞']),
     draft: z.boolean().default(false),
+    thumbnail: z.string().optional(),
   }),
 });
 
