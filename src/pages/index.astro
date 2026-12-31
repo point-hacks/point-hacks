@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base>
+  <section class="hero">
+    <h1>ポイ活の裏技と、毎日の実録。</h1>
+    <p>クレジットカード・証券口座・アンケート・懸賞。40代在宅勤務が実際に回している日課と、単価の強い案件の選び方を書いていきます。</p>
+  </section>
+  <section class="cards">
+    {posts.map((post) => (
+      <a class="card" href={`/blog/${post.id}/`}>
+        <div class="meta">{post.data.category} ・ {post.data.pubDate.toLocaleDateString('ja-JP')}</div>
+        <h2>{post.data.title}</h2>
+        <p>{post.data.description}</p>
+      </a>
+    ))}
+  </section>
+</Base>
