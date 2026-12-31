@@ -26,7 +26,7 @@ async function fetchCmsPosts(): Promise<Post[]> {
       description: c.description ?? '',
       category: Array.isArray(c.category) ? c.category[0] : (c.category ?? 'ポイ活日課'),
       pubDate: new Date(c.publishedAt),
-      thumbnail: c.thumbnail?.url,
+      thumbnail: c.thumbnail?.url ?? `/images/${c.id}.webp`,
       bodyHtml: c.body ?? '',
     }));
   } catch {
