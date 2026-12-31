@@ -54,8 +54,10 @@ draft: false
 手順はこの2ステップです。
 
 1. まずはポイントインカムに無料登録する（私の紹介リンクです）
-2. ポイントインカム内で「三井住友カード ゴールド（NL）」の案件を検索して、そのページから申し込む
+2. ポイントインカムの[三井住友カード ゴールド（NL）の案件ページ](https://pointi.jp/ad/154097/)から申し込む
 
 案件のポイント数は時期によって変わるので、申し込む前にポイントインカム側の表示を確認してください。
 
-<a class="affiliate" href="https://pointi.jp/p/?a=rbf881442359" target="_blank" rel="sponsored nofollow noopener">ポイントインカムに無料登録して、三井住友ゴールドを申し込む</a>
+<a class="affiliate" href="https://pointi.jp/p/?a=rbf881442359" target="_blank" rel="sponsored nofollow noopener">① ポイントインカムに無料登録する</a>
+
+<a class="affiliate" href="https://pointi.jp/ad/154097/" target="_blank" rel="sponsored nofollow noopener">② 三井住友ゴールド（NL）の案件ページから申し込む</a>
